@@ -146,7 +146,7 @@ FSBL_LRUN Layer with connections can be used to create [Reference Applications](
                 "load out/<project-name>/STM32N657X0HxQ/<build-type>/<project-name>.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main"
+                "tbreak main"
             ```
 
             - add commands into customResetCommands
@@ -159,7 +159,7 @@ FSBL_LRUN Layer with connections can be used to create [Reference Applications](
                 "load out/<project-name>/STM32N657X0HxQ/<build-type>/<project-name>.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main",
+                "tbreak main",
                 "continue"
             ```
 
