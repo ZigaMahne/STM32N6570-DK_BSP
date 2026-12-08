@@ -79,7 +79,7 @@ Once the application runs, the `LD1_green` LED (GPIO PO.01) blink in an infinite
                 "load out/Appli/STM32N657X0HxQ/Debug/Appli.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main"
+                "tbreak main"
             ```
 
             - add commands into customResetCommands
@@ -92,7 +92,7 @@ Once the application runs, the `LD1_green` LED (GPIO PO.01) blink in an infinite
                 "load out/Appli/STM32N657X0HxQ/Debug/Appli.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main",
+                "tbreak main",
                 "continue"
             ```
 

@@ -62,8 +62,6 @@ is available with various real-time operating systems, for example RTX5 or FreeR
     - **FLASH MODE**
         - Set the boot mode configuration in **flash mode** (BOOT1 switch position to 1-2) and reset board
           > To flash an unprogrammed (virgin) STM32N6570-DK board, ensure that the board is in development mode (BOOT1 switch position to 1-3).
-        - Open `.vscode\launch.json` file and modify configuration named "STLink@pyOCD (launch)" under **initCommands** and **customResetCommands**:
-            - Modify the command from **tbreak main** to **thbreak main**
         - Click **Load & Debug application** button and now program should wait in main function to start debug
         - With Continue (F5) button, `LD1_green` (GPIO PO.01) LED should blink in flash mode
 
@@ -84,7 +82,7 @@ is available with various real-time operating systems, for example RTX5 or FreeR
                 "load out/FSBL/STM32N657X0HxQ/Debug/FSBL.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main"
+                "tbreak main"
             ```
 
             - add commands into customResetCommands
@@ -97,7 +95,7 @@ is available with various real-time operating systems, for example RTX5 or FreeR
                 "load out/FSBL/STM32N657X0HxQ/Debug/FSBL.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main",
+                "tbreak main",
                 "continue"
             ```
 
