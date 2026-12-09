@@ -55,8 +55,8 @@ Once the application runs, the `LD1_green` LED (GPIO PO.01) blink in an infinite
 ## Debug in VSCode
 
 - To debug application in
-    - **FLASH MODE**
-        - Set the boot mode configuration in **flash mode** (BOOT1 switch position to 1-2) and reset board
+    - **FLASH/DEVELOPMENT MODE**
+        - Set the boot mode configuration in **flash/development mode** and reset board
           > To flash an unprogrammed (virgin) STM32N6570-DK board, ensure that the board is in development mode (BOOT1 switch position to 1-3).
         - Open `.vscode\launch.json` file and modify configuration named "STLink@pyOCD (launch)"
             - add commands into initCommands
@@ -94,57 +94,10 @@ Once the application runs, the `LD1_green` LED (GPIO PO.01) blink in an infinite
 
         - Save launch.json
         - Click **Load & Debug application** button and now program should wait in main function to start debug
-        - With Continue (F5) button, `LD1_green` (GPIO PO.01) LED should blink in flash mode
+        - With Continue (F5) button, configured `LD1_green` (GPIO PO.01) LED should blink in flash/development mode
 
-    - **DEVELOPMENT MODE**
-        - Set the boot mode configuration in **development mode** (BOOT1 switch position to 1-3) and reset board
-        - Open `.vscode\launch.json` file and modify configuration named "STLink@pyOCD (launch)"
-            - Comment line
-
-            ```jsonc
-            // "preLaunchTask": "CMSIS Load",
-            ```
-
-            - add commands into initCommands
-
-            ```json
-            "initCommands": [
-                "monitor reset halt",
-                "symbol-file \"FSBL.axf\"",
-                "load FSBL.hex",
-                "set $pc = Reset_Handler",
-                "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "tbreak JumpToApplication",
-                "continue",
-                "symbol-file \"out/Appli/STM32N657X0HxQ/Debug/Appli.axf\"",
-                "tbreak main"
-            ```
-
-            - add commands into customResetCommands
-
-            ```json
-            "customResetCommands": [
-                "monitor reset halt",
-                "maintenance flush register-cache",
-                "maintenance flush dcache",
-                "symbol-file \"FSBL.axf\"",
-                "load FSBL.hex",
-                "set $pc = Reset_Handler",
-                "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "tbreak JumpToApplication",
-                "continue",
-                "symbol-file \"out/Appli/STM32N657X0HxQ/Debug/Appli.axf\"",
-                "tbreak main",
-                "continue"
-            ```
-
-        - Save launch.json
-        - Click **Load & Debug application** button and now program should wait in main function to start debug
-        - With Continue (F5) button, configured `LD1_green` (GPIO PO.01) LED should blink in development mode
-
-- **RAM initialization and debugger access:** When application uses a RAM region that is unavailable after reset and the debugger needs to read it prior to entry into `main()`, initialize RAM region in the debugger Launch script. In both `initCommands` and `customResetCommands`, place the device-specific commands ahead of the first `continue`.
-
-  - For example, how to enable AXISRAM3 memory region with required clocks and powers on, so the debugger can access the reserved memory:
+- **RAM initialization and debugger access:** If a RAM region is unavailable after reset, initialize it in `launch.json` file for debugger access before the application enables it. In both `initCommands` and `customResetCommands`, place the device-specific commands before the first `continue`.
+  - Example, how to enable AXISRAM3 memory region with required clocks and powers on, so the debugger can access the reserved memory:
 
      ```jsonc
          ...
